@@ -1,4 +1,4 @@
-import api from '@forge/api';
+import { asUser } from '@forge/api';
 
 /**
  * Query the Atlassian Teamwork Graph API using supported curated GraphQL queries.
@@ -31,7 +31,7 @@ export async function fetchTeamworkGraphContext(context = {}) {
   const variables = userAri ? { userId: userAri } : undefined;
 
   try {
-    const response = await api.asUser().requestTeamworkGraph(query, variables);
+    const response = await asUser().requestTeamworkGraph(query, variables);
     const body = await response.json();
 
     if (body?.errors?.length) {

@@ -1,4 +1,4 @@
-import api, { route } from '@forge/api';
+import { asUser, route } from '@forge/api';
 
 /**
  * Strip Confluence storage HTML/XML into clean readable text.
@@ -21,7 +21,7 @@ export function stripConfluenceHtml(html = '') {
 
 async function requestConfluenceSmart(path) {
   try {
-    const res = await api.asUser().requestConfluence(path, {
+    const res = await asUser().requestConfluence(path, {
       headers: { Accept: 'application/json' }
     });
     if (res.status === 401 || res.status === 403) {

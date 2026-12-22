@@ -18,6 +18,6 @@
     "@forge/resolver": "^1.6.5"
   },
   "devDependencies": {
-    "@forge/cli": "^12.0.0"
+    "@forge/cli": "^12.22.0"
   }
 }

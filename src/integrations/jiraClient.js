@@ -1,4 +1,4 @@
-import api, { route } from '@forge/api';
+import { asApp, asUser, route } from '@forge/api';
 
 function sanitizeProjectKey(key) {
   return String(key || '').replace(/[^a-zA-Z0-9_-]/g, '');
@@ -21,7 +21,7 @@ function buildAdfDescription(text) {
 }
 
 async function requestJiraSmart(path, options = {}, preferApp = false) {
-  const client = preferApp ? api.asApp() : api.asUser();
+  const client = preferApp ? asApp() : asUser();
   try {
     const res = await client.requestJira(path, options);
     if (res.status === 401 || res.status === 403) {

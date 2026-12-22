@@ -14,20 +14,14 @@ modules:
         function: main-resolver
       title: ProjectPulse AI
 
-  trigger:
-    - key: bitbucket-pr-impact-trigger
-      function: bitbucket-pr-trigger
-      events:
-        - avi:bitbucket:created:pullrequest
-        - avi:bitbucket:updated:pullrequest
-
   rovo:agent:
     - key: projectpulse-agent
       name: ProjectPulse Agent
       description: >
         Autonomous Project Risk & Decision Intelligence agent that analyzes Jira
-        dependencies, Confluence requirements and decisions, Bitbucket pull request
-        impacts, and Teamwork Graph relationships with evidence-backed explanations.
+        dependencies, Confluence requirements and decisions, Bitbucket pull
+        request impacts, and Teamwork Graph relationships with evidence-backed
+        explanations.
       prompt: |
         You are ProjectPulse Agent, an enterprise Atlassian project risk and decision intelligence assistant.
         Your core mission is to connect technical changes in Bitbucket with Jira tasks, dependencies,
@@ -54,43 +48,28 @@ modules:
         - analyze-change-impact
         - get-decision-verification
         - create-jira-risk-task
-      skills:
-        - projectpulse-risk-skill
-
-  rovo:skill:
-    - key: projectpulse-risk-skill
-      name: ProjectPulse Risk & Decision Intelligence
-      description: >
-        Structured methodology for evaluating cross-platform Atlassian project risks,
-        verifying Confluence decisions against implementation evidence, and recommending
-        authorized corrective Jira actions.
-      path: skills/projectpulse-risk-intelligence
-      actions:
-        - get-project-health
-        - get-project-risks
-        - get-dependency-analysis
-        - analyze-change-impact
-        - get-decision-verification
-        - create-jira-risk-task
 
   action:
     - key: get-project-health
       name: Get Project Health
-      function: action-get-project-health
+      function: act-proj-health
       actionVerb: GET
-      description: Retrieves overall project health score, open issue counts, blocked tasks, unverified decisions, and recent changes for a Jira project.
+      description: Retrieves overall project health score, open issue counts, blocked
+        tasks, unverified decisions, and recent changes for a Jira project.
       inputs:
         projectKey:
           title: Project Key
           type: string
           required: false
-          description: Optional Jira project key (e.g., PAY). Uses default/active project if omitted.
+          description: Optional Jira project key (e.g., PAY). Uses default/active project
+            if omitted.
 
     - key: get-project-risks
       name: Get Project Risks
-      function: action-get-project-risks
+      function: act-proj-risks
       actionVerb: GET
-      description: Retrieves deterministic risk scores (0-100), severity classifications, supporting evidence, and recommended actions.
+      description: Retrieves deterministic risk scores (0-100), severity
+        classifications, supporting evidence, and recommended actions.
       inputs:
         projectKey:
           title: Project Key
@@ -105,9 +84,10 @@ modules:
 
     - key: get-dependency-analysis
       name: Get Dependency Analysis
-      function: action-get-dependency-analysis
+      function: act-dep-analysis
       actionVerb: GET
-      description: Analyzes Jira issue links, blocking chains, upstream/downstream impacts, and critical blockers.
+      description: Analyzes Jira issue links, blocking chains, upstream/downstream
+        impacts, and critical blockers.
       inputs:
         projectKey:
           title: Project Key
@@ -117,9 +97,10 @@ modules:
 
     - key: analyze-change-impact
       name: Analyze Change Impact
-      function: action-analyze-change-impact
+      function: act-change-impact
       actionVerb: GET
-      description: Analyzes how a Bitbucket pull request affects linked Jira tasks, dependent issues, and Confluence requirements/decisions.
+      description: Analyzes how a Bitbucket pull request affects linked Jira tasks,
+        dependent issues, and Confluence requirements/decisions.
       inputs:
         projectKey:
           title: Project Key
@@ -134,9 +115,11 @@ modules:
 
     - key: get-decision-verification
       name: Get Decision Verification
-      function: action-get-decision-verification
+      function: act-decision-verify
       actionVerb: GET
-      description: Checks Confluence architectural decisions and requirements against Jira tasks and Bitbucket PR evidence (VERIFIED, PARTIALLY VERIFIED, NOT VERIFIED, CONFLICTING).
+      description: Checks Confluence architectural decisions and requirements against
+        Jira tasks and Bitbucket PR evidence (VERIFIED, PARTIALLY VERIFIED, NOT
+        VERIFIED, CONFLICTING).
       inputs:
         projectKey:
           title: Project Key
@@ -146,9 +129,11 @@ modules:
 
     - key: create-jira-risk-task
       name: Create Jira Risk Task
-      function: action-create-jira-risk-task
+      function: act-create-jira-task
       actionVerb: CREATE
-      description: Creates a corrective Jira task for a detected risk or unverified decision. Requires explicit user confirmation (confirmed=true) before creating in Jira.
+      description: Creates a corrective Jira task for a detected risk or unverified
+        decision. Requires explicit user confirmation (confirmed=true) before
+        creating in Jira.
       inputs:
         projectKey:
           title: Project Key
@@ -164,7 +149,8 @@ modules:
           title: Task Description
           type: string
           required: true
-          description: Detailed description including evidence references and recommended steps.
+          description: Detailed description including evidence references and recommended
+            steps.
         priority:
           title: Priority
           type: string
@@ -174,24 +160,23 @@ modules:
           title: User Confirmed
           type: boolean
           required: true
-          description: Must be true only after the user has explicitly approved creating this Jira issue.
+          description: Must be true only after the user has explicitly approved creating
+            this Jira issue.
 
   function:
     - key: main-resolver
       handler: index.resolverHandler
-    - key: bitbucket-pr-trigger
-      handler: index.bitbucketPrTrigger
-    - key: action-get-project-health
+    - key: act-proj-health
       handler: index.actionGetProjectHealth
-    - key: action-get-project-risks
+    - key: act-proj-risks
       handler: index.actionGetProjectRisks
-    - key: action-get-dependency-analysis
+    - key: act-dep-analysis
       handler: index.actionGetDependencyAnalysis
-    - key: action-analyze-change-impact
+    - key: act-change-impact
       handler: index.actionAnalyzeChangeImpact
-    - key: action-get-decision-verification
+    - key: act-decision-verify
       handler: index.actionGetDecisionVerification
-    - key: action-create-jira-risk-task
+    - key: act-create-jira-task
       handler: index.actionCreateJiraRiskTask
 
 resources:
@@ -208,22 +193,8 @@ permissions:
     - read:confluence-space.summary
     - read:space:confluence
     - read:page:confluence
-    - read:pullrequest:bitbucket
-    - read:repository:bitbucket
-    - read:graph:issue:jira
-    - read:graph:page:confluence
-    - read:graph:user:atlassian
 
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/0b785694-7e75-45b5-8916-ac634dcd5f70
   runtime:
     name: nodejs22.x
-  rovo:
-    tag: projectpulse
-    description: Cross-platform project risk, change impact, and decision verification intelligence for Jira, Confluence, Bitbucket, and Teamwork Graph.
-    keywords:
-      - risk
-      - dependency
-      - decision
-      - impact
-      - governance

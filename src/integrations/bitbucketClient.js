@@ -1,4 +1,4 @@
-import api, { route } from '@forge/api';
+import { asApp, asUser, route } from '@forge/api';
 
 const JIRA_KEY_REGEX = /\b[A-Z][A-Z0-9]+-\d+\b/g;
 
@@ -8,7 +8,7 @@ export function extractJiraKeysFromText(text = '') {
 }
 
 async function requestBitbucketSmart(path, useApp = true) {
-  const client = useApp ? api.asApp() : api.asUser();
+  const client = useApp ? asApp() : asUser();
   try {
     const res = await client.requestBitbucket(path, {
       headers: { Accept: 'application/json' }

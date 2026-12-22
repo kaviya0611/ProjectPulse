@@ -1,4 +1,5 @@
-import Resolver from '@forge/resolver';
+import ResolverPkg from '@forge/resolver';
+const Resolver = ResolverPkg?.default || ResolverPkg;
 import { buildProjectIntelligence } from './orchestrator.js';
 import {
   getSettings,
